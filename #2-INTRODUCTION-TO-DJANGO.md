@@ -102,3 +102,195 @@ django-admin startapp 앱이름
 + `models.py`
   + 앱의 모델을 관리하는 파일(데이터베이스) -> 앱의 데이터 변경
 + `tests.py`
+
+
+### created by mki
+# **#2.0 Creating a Django Project (05:46)**
+
+## 첫 번째 django 프로젝트 작성하기
+
+이전에 아래의 명령으로 pipenv환경을 만든다면 Pipfile파일이 생성된다. 그 다음 README.md와 .gitignore을 만들자.
+
+```bash
+mkdir airbnb-clone
+mv airbnb-clone
+pipenv --python 3.7
+pipenv install django==2.2.5
+```
+
+이제 실제로 django프로젝트를 시작해보자. 장고 튜토리얼에서는 아래와 프로젝트를 만들면 된다고 한다.
+
+[https://docs.djangoproject.com/ko/3.2/intro/tutorial01/](https://docs.djangoproject.com/ko/3.2/intro/tutorial01/)
+
+```bash
+django-admin startproject mysite
+```
+
+그러나 위 명령어는 초심자를 위한 것이고, 규모를 확장하기에는 별로이다. 따라서 아래와 같이 시작하자.
+
+```bash
+django-admin startporject config
+```
+
+그 다음 아래 명령을 실행해 config폴더 안에 있는 config폴더와 manage.py를 밖으로 옮기자. 
+
+```bash
+mv config Aconfig
+mv Aconfig/config Aconfig/manage.py .
+rm -rf Aconfig
+```
+
+번거로운 과정을 피하려면 아래와 같이 작성하자.
+
+```bash
+django-admin startproject config .
+```
+
+아래 책에서도 이러한 방법을 추천하고 있다.
+
+[https://www.amazon.com/Two-Scoops-Django-1-11-Practices-ebook/dp/B076D5FKFX](https://www.amazon.com/Two-Scoops-Django-1-11-Practices-ebook/dp/B076D5FKFX)
+
+## Interpreter 선택
+
+VSC는 코드를 작성할 때 도움이 되는Extension들을 많이 제공하고 있다. Python역시 Microsoft에서 직접 제공을 하고 있다. 설치를 한 뒤에, VCS의 가장 아래 상태바를 보면, Python 2.7.10 64-bit로 선택되어 있다. 이것을 'airbnb-clone': pipenv가 적혀있는 python을 선택하면 에러메시지가 사라진다.
+
+`COMMAND+SHIFT+P`를 사용하면 쉽게 변경이 가능하다.
+
+## 키워드
+
+- django-admin
+- startproject
+
+# **#2.1 Setting up VSCode and Python Like a PRO (10:08)**
+
+## Linter
+
+파이썬은 컴파일 언어가 아니고, 런타임 언어이다. 따러서 컴파일 언어처럼 에러를 사전에 잡아주지 않는다.
+
+Linter는 여러분들이 쓴 코드를 보면서 에러가 생길 부분을 미리 감지하는 확장프로그램이다. 변수를 만들고 사용하지 않거나, 없는 변수를 사용하려면 안되는데, 이러한 부분을 코드를 실행하기 전에 미리 감지해서 알려준다.
+
+[https://ko.wikipedia.org/wiki/린트_(소프트웨어)](https://ko.wikipedia.org/wiki/%EB%A6%B0%ED%8A%B8_(%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4))
+
+또한 Linter는 파이썬에서 널리 쓰이는 관습도 준수한다. 이러한 관습을 나열한 것을 PEP라고 부른다.
+
+## PEP
+
+[https://www.python.org/dev/peps/](https://www.python.org/dev/peps/)
+
+이중에서 PEP8은 코드를 어떻게 작성해야 하는지 문서화한 것이다.
+
+[https://www.python.org/dev/peps/pep-0008/](https://www.python.org/dev/peps/pep-0008/)
+
+이러한 관습을 신경쓰지 않도록 관리해 주는 프로그램을 Linter라고 한다. 코드를 작성할 때 문제가 있다면, 문제가 되는 부분을 알려준다. 정말 많은 Linter가 있는데, 가장 선호되는 Linter는 flake8이다. pylint라는 것도 있다. 
+
+## flake8
+
+[https://pypi.org/project/flake8/](https://pypi.org/project/flake8/)
+
+VSC팝업에서 어떤 linter를 선택할지 나오면 flake8을 선택하자.
+
+그러면 .vscode폴더와 함께 그 안에 settings.json파일이 만들어진다.
+
+```json
+# .vscode/setting.json
+
+{
+	"python.pythonPath": "~/.local/share/virtualenvs/mki-934kEbld/"
+	"python.linting.flake8Enabled": true,
+	"python.linting.pylintEnabled": false,
+	"python.linting.enabled": true
+}
+```
+
+위와 같이 만들어지지 않았다면, 새로 추가하자. 그 다음 flake8을 설치하라는 팝업이 뜬다. 설치를 진행하자.
+
+```bash
+#COMMAND + SHIFT + P
+#Python: Select liner
+pipenv install flake8 --dev
+```
+
+Pipfile을 보면 아래와 같이 적혀있는데, packages는 웹 애플리케이션이 동작할 때 필요한 패키지이고, dev-packages는 개발할 때 필요한 패키지이다.
+
+```
+# Pipfile
+
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+django = "==2.2.5"
+pillow = "*"
+django-countries = "*"
+
+[dev-packages]
+flake8 = "*"
+black = "*"
+
+[requires]
+python_version = "3.7"
+
+[pipenv]
+allow_prereleases = true
+```
+
+## Code Formatting
+
+[http://c2.com/ppr/formatting.html](http://c2.com/ppr/formatting.html)
+
+Formatter은 코드를 자동으로 포멧팅해주는 프로그램이다. Linter가 오류가 날 부분을 알려준다면, Formatter는 실제로 코드를 수정해준다.
+
+## black
+
+black이란 formatter를 추천한다.
+
+[https://pypi.org/project/black/](https://pypi.org/project/black/)
+
+[https://www.daleseo.com/python-black/](https://www.daleseo.com/python-black/)
+
+설치하는 법은 팝업을 눌러도 되고, 아래와 같이 입력해도 된다.
+
+```bash
+pipenv install black --dev --pre
+```
+
+flake8 + black은 최고의 조합이다. 설치를 하면 VSC아래에 새로운 상태창이 생성되는데, 저장할 때마다 무언가 바뀌는 것이 보일 것이다. 만약 보이지 않으면 아래와 같이 실행하자.
+
+- setting→"format on save"→check
+
+만약 이러한 체크 박스가 없다면 setting.json을 수정해주어야 한다.
+
+```json
+{
+	"editor.formatOnSave": true,
+}
+```
+
+## Line 길이 제한 수정
+
+파이썬은 라인의 길이가 79자를 넘어서면 안된다. E501에러가 발생하는데, 예전에는 모니터가 작아서 어쩔 수 없었지만, 지금은 모니터가 크다. 그래서 이런 제한이 없어도 된다. 그래서 아래와 같이 setting.json파일을 수정해주자.
+
+```json
+{
+	"python.linting.flake8Args": ["--max-line-length=88"]
+}
+```
+
+## setting.json
+
+지금까지 작업한 setting.json을 한 눈에 보면 아래와 같다.
+
+```json
+{
+    "python.pythonPath": "~/.local/share/virtualenvs/mki-934kEbld/",
+    "python.linting.flake8Enabled": true,
+    "python.linting.pylintEnabled": false,
+    "python.linting.enabled": true,
+    "python.formatting.provider": "black",
+    "python.linting.flake8Args": [
+        "--max-line-length=88"
+    ],
+}
+```
