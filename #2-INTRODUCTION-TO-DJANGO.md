@@ -1,3 +1,5 @@
+### created by wopark
+
 장고 프로젝트 만들기
 ```zsh
 $ django-admin startproject config
