@@ -138,3 +138,246 @@ django는 기본적으로 authentication을 내장하고 있고, UserModel을 �
 + fieldset
 + 장고 ORM 이란?
 + admin.py에서 admin 패널을 수정 확장 할 수 있다.
+
+
+### created by mki
+# **#3.0 Replacing Default User (11:23)**
+
+객체 상속
+
+관리자 페이지를 확장해야 합니다. 수정할 파일은 아래와 같습니다.
+
+- config/setting.py
+- users/models.py
+- users/admin.py
+
+AUTH_USER_MODEL
+
+```python
+## users/models.py
+
+from django.contrib.auth.models import AbstractUser
+from django.db import models
+
+# Create your models here.
+class User(AbstractUser):
+    bio = models.TextField(default="")
+```
+
+# **#3.1 Introduction to the User Model (08:02)**
+
+```python
+python manage.py makemigrations
+
+python manage.py migrate
+python manage.py runserver
+```
+
+# **#3.2 First Model Fields (11:49)**
+
+```python
+from django.contrib.auth.models import AbstractUser
+from django.db import models
+from django.db.models.fields import BLANK_CHOICE_DASH
+
+# Create your models here.
+class User(AbstractUser):
+
+    """Custom User Model"""
+
+    GENDER_MALE = "male"
+    GENDER_FEMALE = "female"
+    GENDER_OTHER = "other"
+
+    GENDER_CHOICES = (
+        (GENDER_MALE, "Male"),
+        (GENDER_FEMALE, "Female"),
+        (GENDER_OTHER, "Other"),
+    )
+
+    LANGUAGE_ENGLISH = "english"
+    LANGUAGE_KOREAN = "korean"
+
+    LANGUAGE_CHOICES = (
+        (LANGUAGE_ENGLISH, "English"),
+        (LANGUAGE_KOREAN, "Korean"),
+    )
+
+    CURRENCY_USD = "usd"
+    CURRENCY_KRW = "krw"
+
+    CURRENCY_CHOICES = ((CURRENCY_USD, "USD"), (CURRENCY_KRW, "KRW"))
+
+    avatar = models.ImageField(blank=True)
+    gender = models.CharField(choices=GENDER_CHOICES, max_length=10, blank=True)
+    bio = models.TextField(blank=True)
+    birthdate = models.DateField(blank=True, null=True)
+    language = models.CharField(choices=LANGUAGE_CHOICES, max_length=2, blank=True)
+    currency = models.CharField(choices=CURRENCY_CHOICES, max_length=3, blank=True)
+    superhost = models.BooleanField(default=False)
+```
+
+null = TRUE의 의미는 꼭 안넣어도 된다!
+
+blank의미
+
+default의미
+
+null은 데이터베이스에서 사용되는 것.
+
+blank는 form에서 사용되는 것.
+
+char field
+
+image field
+
+# **#3.3 Finishing User Model (07:15)**
+
+User Model을 끝내보자.
+
+```python
+from django.contrib.auth.models import AbstractUser
+from django.db import models
+from django.db.models.fields import BLANK_CHOICE_DASH
+
+# Create your models here.
+class User(AbstractUser):
+
+    """Custom User Model"""
+
+    GENDER_MALE = "male"
+    GENDER_FEMALE = "female"
+    GENDER_OTHER = "other"
+
+    GENDER_CHOICES = (
+        (GENDER_MALE, "Male"),
+        (GENDER_FEMALE, "Female"),
+        (GENDER_OTHER, "Other"),
+    )
+
+    LANGUAGE_ENGLISH = "english"
+    LANGUAGE_KOREAN = "korean"
+
+    LANGUAGE_CHOICES = (
+        (LANGUAGE_ENGLISH, "English"),
+        (LANGUAGE_KOREAN, "Korean"),
+    )
+
+    CURRENCY_USD = "usd"
+    CURRENCY_KRW = "krw"
+
+    CURRENCY_CHOICES = ((CURRENCY_USD, "USD"), (CURRENCY_KRW, "KRW"))
+
+    avatar = models.ImageField(blank=True)
+    gender = models.CharField(choices=GENDER_CHOICES, max_length=10, blank=True)
+    bio = models.TextField(blank=True)
+    birthdate = models.DateField(blank=True, null=True)
+    language = models.CharField(choices=LANGUAGE_CHOICES, max_length=2, blank=True)
+    currency = models.CharField(choices=CURRENCY_CHOICES, max_length=3, blank=True)
+    superhost = models.BooleanField(default=False)
+```
+
+DataField
+
+CHOICES = (데이터베이스, 폼)
+
+superhost
+
+boolean field
+
+```python
+python manage.py makemigration
+python manage.py migrate
+python manage.py runserver
+```
+
+# **#3.4 Falling in Love with Admin Panel (09:12)**
+
+장고 룰을 따르게 되면 장고가 알아서 우리 코드를 이해한다.
+
+이 admin은 user를 위한 것이 아니라 web programmer를 위한 것이다.
+
+admin을 추가해 볼까요
+
+model admin
+
+```python
+from django.contrib import admin
+from django.contrib.auth.models import User, UserManager
+from django.db import models
+from django.contrib.auth.admin import UserAdmin
+from . import models
+
+# Register your models here.
+@admin.register(models.User)
+class CustomUserAdmin(UserAdmin):
+    # list_display = ("username", "gender", "language", "currency", "superhost")
+    # list_filter = (
+    #     "language",
+    #     "currency",
+    #     "superhost",
+    # )
+
+    """Custom User Admin"""
+
+    fieldsets = UserAdmin.fieldsets + (
+        (
+            "Custom Profile",
+            {
+                "fields": (
+                    "avatar",
+                    "gender",
+                    "bio",
+                    "birthdate",
+                    "language",
+                    "currency",
+                    "superhost",
+                )
+            },
+        ),
+    )
+```
+
+decorator
+
+@admin.register(models.User)
+
+class CustomUserAdmin(UserAdmin):
+
+list_display
+
+list_filter
+
+fieldsets
+
+UserAdmin.fieldsets
+
+# **#3.5 UserAdmin + CustomAdmin (06:15)**
+
+```python
+from django.contrib.auth.admin import UserAdmin
+```
+
+fieldsets
+
+tuple이다.
+
+UserAdmin.fieldsets
+
+자세하게 보자.
+
+# **#3.6 RECAP OMG! (11:02)**
+
+복습 시간.
+
+장고가 models를 database로 변환해준다.
+
+AbstarctUser
+
+UserAdmin
+
+INSTALLED_APPS
+
+PROJECT_APPS
+
+THIRD_PARTY_APPS
