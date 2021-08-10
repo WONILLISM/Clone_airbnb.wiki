@@ -294,3 +294,239 @@ flake8 + black은 최고의 조합이다. 설치를 하면 VSC아래에 새로�
     ],
 }
 ```
+
+# **#2.2 Falling in love with Django part One (06:47)**
+
+프로젝트를 만든 뒤에 생성된 파일들을 살펴보자. 우선 manage.py가 있다.
+
+## manage.py
+
+[https://docs.djangoproject.com/ko/3.2/ref/django-admin/](https://docs.djangoproject.com/ko/3.2/ref/django-admin/)
+
+[https://devlog.jwgo.kr/2018/02/07/what-is-the-diff-btw-manage-django-admin/](https://devlog.jwgo.kr/2018/02/07/what-is-the-diff-btw-manage-django-admin/)
+
+## config/__init__.py
+
+__init__.py는 장고가 아니라 파이썬한테 필요한 것이다. 새로운 폴더를 만든 뒤,그 폴더의 파일들을 사용할 때에, 파이썬은 항상 __init__.py가 필요하다. 그래야 파이선 패키지로 인식해서 파일을 import할 수 있다.
+
+[https://wikidocs.net/1418](https://wikidocs.net/1418)
+
+[https://velog.io/@limes/Python-init.py-파일의-역할](https://velog.io/@limes/Python-init.py-%ED%8C%8C%EC%9D%BC%EC%9D%98-%EC%97%AD%ED%95%A0)
+
+## config/setting.py
+
+장고가 만들어 놓은 것.
+
+INSTALLED_APPS
+
+MIDDLEWARE
+
+TEMPLATES
+
+WSGI_APPLICATION
+
+DATABASES
+
+AUTO_PASSWORD_VALIDATORS
+
+모든 것이 준비가 되어있다.
+
+TIME_ZONE = "Asia/Seoul"
+
+맨 위의 주석은 매우 중요하니 꼭 읽어라. 매우 도움이 되며, 링크도 매우 도움이 된다.
+
+[https://docs.djangoproject.com/ko/3.2/topics/settings/](https://docs.djangoproject.com/ko/3.2/topics/settings/)
+
+## config/urls.py
+
+## config/wsgi.py
+
+## Django Documentation
+
+여러분의 새로운 베프 
+
+장고의 첫번째 좋은 점
+
+Django에 필요한 모든 것이 여기에 있다.
+
+세팅 파일을 보고 모르면 링크를 열어서 보자.
+
+장고는 모든 것을 준비해 놓았고, 소스코드를 볼 수 있고, 코멘트도 친절하고 도큐먼트도 친절하다.
+
+# **#2.3 Falling in love with Django part Two (09:39)**
+
+## manage.py
+
+Command키를 꾹 누르면 function정의 부분으로 간다.
+
+## intellisence
+
+[https://code.visualstudio.com/docs/editor/intellisense](https://code.visualstudio.com/docs/editor/intellisense)
+
+## python [manage.py](http://manage.py) runserver
+
+[https://docs.djangoproject.com/ko/3.2/ref/django-admin/#django-admin-runserver](https://docs.djangoproject.com/ko/3.2/ref/django-admin/#django-admin-runserver)
+
+logger
+
+파일을 저장하는 순간 즉시 다시 실행이 된다.
+
+db.sqlite3 개발용 디비 자동으로 생성됨.
+
+## 127.0.0.1:8000/admin
+
+실행이 안된다.
+
+ctrl + z
+
+## python [manage.py](http://manage.py) migrate
+
+[https://docs.djangoproject.com/ko/3.2/ref/django-admin/#django-admin-migrate](https://docs.djangoproject.com/ko/3.2/ref/django-admin/#django-admin-migrate)
+
+python [manage.py](http://manage.py) runserver
+
+127.0.0.1:8000/admin
+
+사용자가 없다.
+
+## python [manage.py](http://manage.py) createsuperuser
+
+다시 들어가서 사용자 mki 비밀번호입력
+
+# **#2.4 Django Migrations (09:12)**
+
+## python [manage.py](http://manage.py) makemigrations
+
+[https://docs.djangoproject.com/ko/3.2/ref/django-admin/#makemigrations](https://docs.djangoproject.com/ko/3.2/ref/django-admin/#makemigrations)
+
+## python [manage.py](http://manage.py) migrate
+
+[https://docs.djangoproject.com/ko/3.2/ref/django-admin/#django-admin-migrate](https://docs.djangoproject.com/ko/3.2/ref/django-admin/#django-admin-migrate)
+
+db.sqlite3삭제
+
+unapplied migration 에러메시지
+
+장고와 데이터베이스가 연동되어있지 않다.
+
+SQLite3은 소규모 프로젝트에서 사용
+
+PostgreSQL
+
+우리의 옵션 2개.
+
+SQL을 공부해서 사용하자.
+
+데이터베이스에 무엇을 넣을지 정해주어야 한다.
+
+장고에는 migration system이 있다.
+
+무언가를 특정 장소에서 다른 곳으로 이동시키는 것은.
+
+데이터베이스의 경우 하나의 상태에서 다른 상태로 옮기는 것.
+
+데이터 유형이 변경될 때마다 migration이 필요하다.
+
+```json
+python manage.py makemigrations
+```
+
+데이터베이스와 장고를 동기화...
+
+```json
+python manage.py migrate
+```
+
+# **#2.5 Django Applications (09:09)**
+
+## 어디에 무엇을 넣을 것인가?
+
+project는 어플리케이션의 모음.
+
+어플은 function의 모음
+
+room이란 공통. 생성 추가 삭제
+
+review기능.
+
+엄청 많은 기능들을 어느 폴더에 넣을까?
+
+거대하고 어마무시한 폴더를 만들면 안된다.
+
+Divide and conquer
+
+계획을 하고 시작해야 한다.
+
+작은 폴더들을 여러개 만들어서 config에 import할 것이다. 여러 매우 작은 어플리케이션들의 모음.
+
+언제 어플리케이션을 만들고 안만들지 정해야 한다.
+
+한 문장으로 표현할 수 있는 어플리케이션! and, or로 설명하면 안된다.
+
+항상 작게 나누기!
+
+# **#2.6 Creating the Apps! (06:16)**
+
+## startapp
+
+[https://docs.djangoproject.com/ko/3.2/ref/django-admin/#startapp](https://docs.djangoproject.com/ko/3.2/ref/django-admin/#startapp)
+
+airbnb-clone안, config폴더 밖에서 아래 명령을 실행하자.
+
+```json
+django-admin startapp rooms
+```
+
+하나 더 해보자
+
+```json
+django-admin startapp users
+django-admin startapp reviews
+django-admin startapp conversations
+django-admin startapp lists
+django-admin startapp reservations
+```
+
+application을 추가해야 관리자에서 볼 수 있다.
+
+## django user
+
+# **#2.7 Explaining the Apps (07:38)**
+
+만든 application안에 있는 폴더와 파일들의 이름을 절대 변경해서는 안된다.
+
+framework와 library의 차이점은, framework는 룰을 따라야 한다. react는 라이브러리! 이름들은 optional이 아니다!
+
+장고는 urls.py를 지켜보고 있다.
+
+framework룰을 따라야 한다!
+
+## migrations
+
+## __init__.py
+
+## admin.py
+
+admin패널에 적용되는 것들
+
+## apps.py
+
+configurations...?
+
+## models.py
+
+data
+
+database
+
+## tests.py
+
+## views.py
+
+사용자들이 보는 것
+
+html render, form upload
+
+## urls.py
+
+application폴더 안에 urls를 새로 만들어서 url들을 분할정복하자!
