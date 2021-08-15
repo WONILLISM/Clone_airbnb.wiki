@@ -6,3 +6,6 @@
 
 
 
+media?
+
+photo의 개수.
