@@ -1,4 +1,12 @@
+### created by wopark
+
+
+
 ### created by mki
+
+
+
+
 # **#4.0 TimeStampedModel (07:16)**
 
 공통 부분을 core로...
